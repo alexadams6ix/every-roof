@@ -52,15 +52,35 @@ function north(canvas, x, y, turn, colour) {
 	canvas.restore();
 }
 
+/** Six small squares that say what the colours mean, from right to left. */
+function legend(canvas, x, y, colours, labels, ink) {
+	canvas.textAlign = 'right';
+	for (let i = labels.length - 1; i >= 0; i--) {
+		canvas.fillStyle = ink;
+		canvas.fillText(labels[i], x, y);
+		x -= canvas.measureText(labels[i]).width + 64;
+		canvas.fillStyle = colours[i];
+		canvas.fillRect(x, y - 38, 42, 42);
+		x -= 56;
+	}
+	canvas.textAlign = 'left';
+}
+
 /**
  * @param {CanvasRenderingContext2D} canvas
  * @param {object} sheet from `open`
- * @param {{look: object, title: string, left: string, right: string, credit: string, room?: object}} how
+ * @param {object} how
+ * @param {object} how.look from `LOOKS`
+ * @param {string} how.title
+ * @param {string} how.left the small line at the bottom, and `right` and `credit` beside and below it
+ * @param {'high' | 'built'} [how.by] what the colours of the houses mean
+ * @param {string[]} [how.labels] what stands beside the six colours
+ * @param {boolean} [how.empty] leaves the houses out
  */
-export function draw(canvas, sheet, {look, title, left, right, credit, room = title.trim() ? place(sheet, title) : null}) {
+export function draw(canvas, sheet, {look, title, left, right, credit, by = 'high', labels = [], empty = false, room = title.trim() ? place(sheet, title) : null}) {
 	const {width, height} = canvas.canvas;
 	const {shapes, metre} = sheet;
-	const paint = (name, colour) => { canvas.fillStyle = colour; canvas.fill(shapes[name]); };
+	const paint = (name, colour) => { if (shapes[name]) { canvas.fillStyle = colour; canvas.fill(shapes[name]); } };
 	const ways = strong => {
 		for (const [name, metres, least] of WAYS) {
 			canvas.strokeStyle = look.ways[name];
@@ -71,14 +91,15 @@ export function draw(canvas, sheet, {look, title, left, right, credit, room = ti
 		canvas.setLineDash([]);
 	};
 	canvas.save();
-	canvas.setTransform(width / WIDE, 0, 0, height / HIGH, 0, 0);
+	scale(canvas);
 	canvas.lineJoin = 'round';
 	canvas.lineCap = 'round';
 	canvas.fillStyle = look.ground;
 	canvas.fillRect(0, 0, WIDE, HIGH);
 	canvas.globalAlpha = look.far;
-	paint('water', look.water);
 	paint('green', look.green);
+	paint('sand', look.sand);
+	paint('water', look.water);
 	ways(false);
 	canvas.globalAlpha = 1;
 	canvas.save();
@@ -86,10 +107,11 @@ export function draw(canvas, sheet, {look, title, left, right, credit, room = ti
 	paint('edge', look.ground);
 	paint('edge', look.inside);
 	paint('green', look.green);
+	paint('sand', look.sand);
 	paint('water', look.water);
 	ways(true);
 	canvas.restore();
-	shapes.house.forEach((path, step) => { canvas.fillStyle = look.house[step]; canvas.fill(path); });
+	if (!empty) { for (const [step, path] of sheet.steps(by)) { fillHouses(canvas, path, look, by, step); } }
 	// The map fades towards the small lines at the bottom, so that they stay easy to read.
 	const fade = canvas.createLinearGradient(0, HIGH - 1250, 0, HIGH - 520);
 	fade.addColorStop(0, `${look.ground}00`);
@@ -108,7 +130,16 @@ export function draw(canvas, sheet, {look, title, left, right, credit, room = ti
 	canvas.font = '500 50px Anybody';
 	canvas.textAlign = 'left';
 	canvas.fillText(credit, from, line + 118);
-	north(canvas, to - 62, line - 30, sheet.turn, look.small);
+	if (!empty) { north(canvas, to - 62, line - 30, sheet.turn, look.small); }
+	legend(canvas, to, line + 118, look[by], labels, look.small);
 	canvas.restore();
 	return room;
+}
+
+/** From now on one unit is 1/6000 of the poster's width. */
+export function scale(canvas) { canvas.setTransform(canvas.canvas.width / WIDE, 0, 0, canvas.canvas.height / HIGH, 0, 0); }
+
+export function fillHouses(canvas, path, look, by, step) {
+	canvas.fillStyle = step < 0 ? look.ways.small : look[by][step];
+	canvas.fill(path);
 }

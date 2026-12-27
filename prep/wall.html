@@ -12,6 +12,8 @@ const {places} = await (await fetch(`../data/${city}/places.json`)).json();
 const wanted = (ask.get('only') ?? '').split(',').filter(Boolean);
 const chosen = wanted.length ? wanted.map(file => places.find(place => place.file === file)) : places.slice(0, many);
 const looks = Object.values(LOOKS);
+/** by=high, by=built, or by=mix for six posters of each in turn. */
+const by = i => (ask.get('by') === 'mix' ? ['high', 'built'][Math.floor(i / 6) % 2] : ask.get('by') ?? 'high');
 const none = [];
 const sheets = await Promise.all(chosen.map(place => open(`../data/${city}/${place.file}.bin`)));
 sheets.forEach((sheet, i) => {
@@ -20,7 +22,7 @@ sheets.forEach((sheet, i) => {
 	canvas.height = 2 * wide * 4 / 3;
 	canvas.style.width = `${wide}px`;
 	document.body.append(canvas);
-	if (!draw(canvas.getContext('2d'), sheet, {look: looks[i % looks.length], title: sheet.name, left: '', right: '', credit: ''})) { none.push(sheet.name); }
+	if (!draw(canvas.getContext('2d'), sheet, {look: looks[i % looks.length], title: sheet.title ?? sheet.name, left: '', right: '', credit: '', by: by(i)})) { none.push(sheet.name); }
 });
 document.title = `done: ${sheets.length} posters, no place for the title on: ${none.join(', ') || 'none'}`;
 </script>

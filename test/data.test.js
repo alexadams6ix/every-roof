@@ -4,17 +4,16 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {test} from 'node:test';
 import {gunzipSync} from 'node:zlib';
 import {bestRoom, limitOf, quietness} from '../src/space.js';
-import {STEPS} from '../src/file.js';
 
 const root = new URL('../data/', import.meta.url);
 
 for (const city of readdirSync(root)) {
-	const {places, high} = JSON.parse(readFileSync(new URL(`${city}/places.json`, root), 'utf8'));
+	const {places, sheet} = JSON.parse(readFileSync(new URL(`${city}/places.json`, root), 'utf8'));
 	test(`${city}: the list and the files agree`, () => {
 		const files = readdirSync(new URL(`${city}/`, root)).filter(name => name.endsWith('.bin')).map(name => name.slice(0, -4));
 		assert.deepEqual(files.sort(), places.map(place => place.file).sort());
 		assert.equal(new Set(places.map(place => place.name)).size, places.length);
-		assert.ok(high > 200 && high < 3000);
+		assert.ok(sheet > 200 && sheet < 3000);
 	});
 	test(`${city}: every file is whole`, () => {
 		for (const place of places) {
@@ -26,7 +25,10 @@ for (const city of readdirSync(root)) {
 			let inside = 0;
 			for (const [name, many] of head.layers) {
 				for (let n = 0; n < many; n++) {
-					if (name === 'house') { assert.ok(at(i++) >= 0); }
+					if (name === 'house') {
+						assert.ok(at(i++) >= 0);
+						if (head.built) { const year = at(i++); assert.ok(year === 0 || (year >= 1600 && year <= 2026), `${place.name}: ${year}`); }
+					}
 					const points = at(i++);
 					assert.ok(points > 1, `${place.name}: ${name} with ${points} points`);
 					let [x, y] = [at(i++), at(i++)];
@@ -37,8 +39,10 @@ for (const city of readdirSync(root)) {
 			assert.equal(4 + long + 2 * i, raw.length, `${place.name}: numbers left over`);
 			assert.ok(inside, `${place.name} has no outline`);
 			assert.equal(head.name, place.name);
-			assert.equal(place.steps.length, STEPS.length + 1);
-			assert.equal(place.steps.reduce((a, b) => a + b), place.houses, `${place.name}: heights and buildings differ`);
+			assert.equal(place.high.length, head.limits.high.length + 1);
+			assert.equal(place.high.reduce((a, b) => a + b), place.houses, `${place.name}: heights and buildings differ`);
+			assert.deepEqual(place.high, head.high);
+			if (head.built) { assert.ok(place.built.reduce((a, b) => a + b) <= place.houses && place.built.length === head.limits.built.length + 1); }
 			assert.match(place.line, /^M\d+ \d+l/);
 		}
 	});

@@ -20,7 +20,8 @@ function widths(line) {
 
 /** All ways to put the words on one to four lines. */
 function breaks(text) {
-	const words = text.toUpperCase().trim().split(/(?<=-)|\s+/).filter(Boolean);
+	// New lines may start at spaces and at the hyphen of two names, but "Co-op" stays whole.
+	const words = text.trim().split(/(?<=-)(?=[^a-z])|\s+/).filter(Boolean).map(word => word.toUpperCase());
 	const out = [];
 	const most = Math.min(4, words.length);
 	const walk = (from, lines) => {

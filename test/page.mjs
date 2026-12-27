@@ -34,9 +34,16 @@ try {
 
 		// Another place from the list and one from the map.
 		await page.selectOption('#place', places[3].file);
-		await page.waitForFunction(text => document.getElementById('title').value === text, places[3].name);
+		await page.waitForFunction(text => document.getElementById('title').value === text, places[3].title ?? places[3].name);
 		await page.locator(`#map path[data-file="${places[5].file}"]`).dispatchEvent('click');
-		await page.waitForFunction(text => document.getElementById('title').value === text, places[5].name);
+		await page.waitForFunction(text => document.getElementById('title').value === text, places[5].title ?? places[5].name);
+		if (await page.locator('#grow').count()) {
+			await page.click('#grow');
+			await page.waitForFunction(() => Number(document.getElementById('year').textContent) > 1900);
+			await page.click('[data-by=built]');
+			assert.equal(await page.locator('#year').textContent(), '');
+			assert.match(await page.locator('#ask').textContent(), /^How old is /);
+		}
 		await page.locator('[data-look=brick]').click();
 		await page.fill('#title', 'Home');
 

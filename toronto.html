@@ -24,7 +24,7 @@
 		<h1>Every roof in your neighbourhood</h1>
 		<p>Pick one of Toronto’s 158 neighbourhoods. The page draws all its buildings from the city’s open data, and the poster is yours to print.</p>
 	</header>
-	<div class="stage"><canvas id="poster" width="900" height="1200" role="img" aria-label="The poster"></canvas></div>
+	<div class="stage"><div class="sheet"><canvas id="poster" width="900" height="1200" role="img" aria-label="The poster"></canvas></div></div>
 	<div class="tools">
 		<div class="pick">
 			<div class="map"><svg id="map" aria-hidden="true"></svg><p id="hint" aria-hidden="true"></p></div>
@@ -51,15 +51,15 @@
 </div>
 <div class="about">
 	<section>
-		<h2>How tall is <span id="of">it</span>?</h2>
+		<h2 id="ask">How tall is it?</h2>
 		<p id="facts"></p>
 		<ul id="bars"></ul>
-		<p>Height in metres. Each bar has the colour that these buildings wear on the poster. Houses that stand wall to wall are often one building in the city’s file.</p>
+		<p id="note"></p>
 	</section>
 	<section>
 		<h2>What the poster shows</h2>
 		<p>Every building outline the city has on file, true to scale, with the streets, lanes, trails, railways, parks and water around it. The rest of Toronto stays faint.</p>
-		<p>The map is turned until most streets stand upright, so the small arrow in the corner points north. The title looks for the quietest part of the map by itself and moves when you change it.</p>
+		<p>Where the streets follow one grid, the map is turned until that grid stands upright. The small arrow in the corner shows north. The title looks for the quietest part of the map by itself and moves when you change it.</p>
 	</section>
 	<section>
 		<h2>Where the data comes from</h2>
@@ -85,11 +85,11 @@
 	<section>
 		<h2>May I sell or share a poster?</h2>
 		<p>Yes. Hang it up, give it away, use it for your shop or your school project. Please leave the small line about the data on it, because the city’s licence asks for that.</p>
-		<p>Made by the team of <a href="https://imagera.ai">Imagera</a>, an AI studio for pictures and films, in Toronto.</p>
+		<p>There is a <a href="new-york">poster page for New York</a> too. Made by the team of <a href="https://imagera.ai">Imagera</a>, an AI studio for pictures and films.</p>
 	</section>
 </div>
 </main>
-<script type="application/json" id="city">{"name": "Toronto", "data": "data/toronto", "start": "kensington-chinatown", "look": "night", "credit": "Contains information licensed under the Open Government Licence – Toronto."}</script>
+<script type="application/json" id="city">{"name": "Toronto", "data": "data/toronto", "start": "kensington-chinatown", "look": "night", "credit": "Contains information licensed under the Open Government Licence – Toronto.", "scales": {"high": {"ask": "How tall", "labels": ["under 8", "8 to 14", "14 to 25", "25 to 50", "50 to 100", "over 100"], "unit": "m", "note": "Height in metres. Each bar has the colour that these buildings wear on the poster. Houses that stand wall to wall are often one building in the city’s file."}}}</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

@@ -13,7 +13,9 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .desk{display:grid;grid-template:"stage head" auto "stage tools" 1fr / minmax(0,1fr) 360px;gap:18px 56px;max-width:1240px;margin:0 auto;padding:32px 40px 72px;align-items:start}
 .stage{grid-area:stage;position:sticky;top:32px;display:grid;place-items:center}
-.stage canvas{display:block;width:min(100%,calc((100svh - 64px)*.75));aspect-ratio:3/4;background:var(--ground);border-radius:3px;box-shadow:0 1px 2px #0003,0 24px 64px -16px #0008}
+.sheet{position:relative;width:min(100%,calc((100svh - 64px)*.75))}
+#year{position:absolute;right:7%;bottom:4.4%;font:800 clamp(34px,7vw,64px)/1 Anybody,system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.stage canvas{display:block;width:100%;aspect-ratio:3/4;background:var(--ground);border-radius:3px;box-shadow:0 1px 2px #0003,0 24px 64px -16px #0008}
 [data-light=true] .stage canvas{box-shadow:0 1px 2px #0002,0 24px 56px -20px #0005}
 .head{grid-area:head}
 .head p{color:var(--small);margin-top:12px}
@@ -35,6 +37,9 @@ button:hover{border-color:var(--small)}
 #looks button{height:52px;padding:0 0 7px;overflow:hidden;font-size:12px;font-weight:500}
 #looks button::before{content:"";display:block;height:22px;margin-bottom:7px;background:var(--swatch)}
 #looks button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);font-weight:700}
+.by{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+.by button{padding:0 6px}
+.by button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
 .words .wide{grid-column:1/-1}
 #download{width:100%;height:50px;background:var(--ink);border-color:var(--ink);color:var(--ground);font-size:15px}
@@ -53,7 +58,7 @@ button:hover{border-color:var(--small)}
 @media (max-width:899px){
 .desk{grid-template:"head" "stage" "tools" / minmax(0,1fr);gap:24px;padding:16px 16px 40px;max-width:560px}
 .stage{position:static}
-.stage canvas{width:100%}
+.sheet{width:100%}
 .about{grid-template-columns:minmax(0,1fr);gap:36px;padding:24px 16px 72px;max-width:560px}
 h1{font-size:30px}
 .save{position:sticky;bottom:0;background:var(--page);padding:10px 0 12px;z-index:1}

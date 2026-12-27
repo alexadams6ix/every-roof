@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Roof: free posters of 197 New York City neighborhoods</title>
+<meta name="description" content="Pick a New York City neighborhood, see every building by height or by year, watch it grow, and download the poster. Drawn from NYC Open Data, free to print.">
+<link rel="canonical" href="https://alexadams6ix.github.io/every-roof/new-york">
+<meta property="og:title" content="Every Roof: posters of 197 New York City neighborhoods">
+<meta property="og:description" content="All the buildings of one neighborhood on one poster, by height or by year. Drawn from NYC Open Data, free to print.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexadams6ix.github.io/every-roof/new-york">
+<meta property="og:image" content="https://alexadams6ix.github.io/every-roof/share-new-york.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a14">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="desk">
+	<header class="head">
+		<h1>Every roof in your neighborhood</h1>
+		<p>Pick one of New York City’s 197 neighborhoods and see all its buildings by height or by year. The poster is yours to print.</p>
+	</header>
+	<div class="stage"><div class="sheet"><canvas id="poster" width="900" height="1200" role="img" aria-label="The poster"></canvas><p id="year" aria-hidden="true"></p></div></div>
+	<div class="tools">
+		<div class="pick">
+			<div class="map"><svg id="map" aria-hidden="true"></svg><p id="hint" aria-hidden="true"></p></div>
+			<div class="row">
+				<div><label for="place">Neighborhood</label><select id="place"></select></div>
+				<div><span class="name">&nbsp;</span><button id="any" type="button">Surprise me</button></div>
+			</div>
+		</div>
+		<div>
+			<span class="name" id="byname">Color the buildings by</span>
+			<div class="by" role="group" aria-labelledby="byname">
+				<button type="button" data-by="high" aria-pressed="true">Height</button>
+				<button type="button" data-by="built" aria-pressed="false">Year built</button>
+				<button type="button" id="grow">Watch it grow</button>
+			</div>
+		</div>
+		<div><span class="name" id="looksname">Colors</span><div id="looks" role="group" aria-labelledby="looksname"></div></div>
+		<div class="words">
+			<div><label for="title">Title</label><input id="title" maxlength="40" autocomplete="off" spellcheck="false"></div>
+			<div><label for="line">Small line</label><input id="line" maxlength="60" autocomplete="off" spellcheck="false"></div>
+			<div class="wide"><label for="size">Size</label><select id="size">
+				<option value="5400">18 × 24 inches, for print</option>
+				<option value="3543">30 × 40 cm, for print</option>
+				<option value="1500">1500 × 2000 pixels, for a screen</option>
+			</select></div>
+		</div>
+		<div class="save">
+			<button id="download" type="button" disabled>Download the poster</button>
+			<p id="said" role="status"></p>
+		</div>
+	</div>
+</div>
+<div class="about">
+	<section>
+		<h2 id="ask">How tall is it?</h2>
+		<p id="facts"></p>
+		<ul id="bars"></ul>
+		<p id="note"></p>
+	</section>
+	<section>
+		<h2>What the poster shows</h2>
+		<p>Every building footprint the city has on file, true to scale, with the streets, alleys, paths, parks, beaches and water around it. About one in five of the 1,079,430 buildings is a garage. The rest of the city stays faint. Beyond the city line the map is empty, because the city’s data ends there.</p>
+		<p>Where the streets follow one grid, the map is turned until that grid stands upright. The small arrow in the corner shows north. The title looks for the quietest part of the map by itself and moves when you change it.</p>
+		<p>“Watch it grow” starts with the empty streets of today and puts the buildings back in the order of their years. You only see buildings that still stand. The ones that were torn down in between are not in the file.</p>
+	</section>
+	<section>
+		<h2>Where the data comes from</h2>
+		<p><a href="https://opendata.cityofnewyork.us/">NYC Open Data</a>, read on December 27, 2026:</p>
+		<ul>
+			<li><a href="https://data.cityofnewyork.us/d/5zhs-2jue">Building Footprints</a>: outline, roof height and year of 1,082,840 buildings (<a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/master/Metadata/Metadata_BuildingFootprints.md">how the city keeps them</a>)</li>
+			<li><a href="https://data.cityofnewyork.us/d/9nt8-h7nd">2020 Neighborhood Tabulation Areas</a>: the outlines and names</li>
+			<li><a href="https://data.cityofnewyork.us/d/inkn-q76z">Centerline</a>: streets, highways, bridges, alleys and paths</li>
+			<li><a href="https://data.cityofnewyork.us/d/enfh-gkve">Parks Properties</a>: parks, gardens, playgrounds and nature areas</li>
+			<li><a href="https://data.cityofnewyork.us/d/pjs3-c3z5">Planimetric Database: Hydrography</a>: the harbor, rivers, ponds, marshes and beaches</li>
+		</ul>
+		<p>We changed the data: outlines are a little simpler, tiny sheds under 100 square feet are gone, and feet became the units of the poster. The city did not make or check these posters.</p>
+	</section>
+	<section>
+		<h2>What it can’t show</h2>
+		<p>The 197 areas are the ones the city uses to count its residents. Their names join places that people on the street would keep apart, so you can change the title. Parks, cemeteries and airports that are areas of their own are not in the list.</p>
+		<p>The file is updated every week, but this page is a copy from the day above. About 9,400 buildings have no year. They wear a quiet color in the view by year and arrive last when the neighborhood grows.</p>
+	</section>
+	<section>
+		<h2>How it is made</h2>
+		<p>One script cuts the city into 197 small files in less than a minute. Your browser draws the poster from one of them, so nothing you type leaves your device. There is no account and no tracking on this page.</p>
+		<p>The code is <a href="https://github.com/alexadams6ix/every-roof">open on GitHub</a> under the MIT license, and you can cut your own city with it. We wrote it with an AI coding assistant, then checked the numbers against the city’s files.</p>
+	</section>
+	<section>
+		<h2>May I sell or share a poster?</h2>
+		<p>Yes. Hang it up, give it away, use it for your shop or your school project. Please leave the small line about the data on it, so that people know where it comes from.</p>
+		<p>There is a <a href="toronto">poster page for Toronto</a> too. Made by the team of <a href="https://imagera.ai">Imagera</a>, an AI studio for pictures and films.</p>
+	</section>
+</div>
+</main>
+<script type="application/json" id="city">{"name": "New York", "data": "data/new-york", "start": "greenwich-village", "look": "night", "miles": true, "credit": "Source: NYC Open Data, December 2026.", "scales": {"high": {"ask": "How tall", "labels": ["under 25", "25 to 45", "45 to 80", "80 to 165", "165 to 330", "over 330"], "unit": "ft", "note": "Height of the roof in feet. Each bar has the color that these buildings wear on the poster."}, "built": {"ask": "How old", "labels": ["before 1900", "1900 to 1919", "1920 to 1939", "1940 to 1959", "1960 to 1989", "since 1990"], "unit": "", "note": "Year of construction. The city says that years before 2002 are right to within a decade at best, and many of them end in 0 or 5."}}}</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
