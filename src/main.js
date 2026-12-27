@@ -1,4 +1,5 @@
-import {open, step} from './file.js';
+import {name as nameAddress, named, onNew} from './address.js';
+import {list, open, step} from './file.js';
 import {LOOKS} from './looks.js';
 import {withDots} from './png.js';
 import {draw, fillHouses, scale} from './poster.js';
@@ -111,14 +112,14 @@ function press(by) {
 	tell();
 }
 
-async function go(file) {
+async function go(file, picked = true) {
 	const place = places.find(one => one.file === file);
 	const turn = ++asked;
 	pick.value = file;
 	for (const path of map.children) { path.classList.toggle('on', path.dataset.file === file); }
 	hint.textContent = '';
 	try {
-		const sheet = await open(`${city.data}/${file}.bin`);
+		const sheet = await open(city.files ? `${city.files}${place.cdn}.bin` : `${city.data}/${file}.bin`);
 		if (turn !== asked) { return; }
 		const [north, east] = place.at;
 		Object.assign(now, {place, sheet});
@@ -128,8 +129,7 @@ async function go(file) {
 		key.disabled = false;
 		show();
 		arrive();
-		// The address leads back to this neighbourhood.
-		if (file !== city.start || location.hash) { history.replaceState(null, '', `#${file}`); }
+		if (picked) { nameAddress(file); }
 	} catch {
 		if (turn === asked) { said.textContent = `${place.name} did not load. Please try again.`; }
 	}
@@ -211,7 +211,7 @@ function build(high) {
 
 city.area = km2 => (city.miles ? `${(km2 / 2.58999).toFixed(1)} square miles` : `${km2.toFixed(1)} square kilometres`);
 const [answer] = await Promise.all([
-	fetch(`${city.data}/places.json`).then(one => one.json()),
+	list(`${city.data}/places.json`),
 	...STRETCH.map(width => document.fonts.load(`${width} 800 40px Anybody`)),
 	document.fonts.load('500 40px Anybody'),
 ]);
@@ -226,8 +226,6 @@ for (const button of document.querySelectorAll('[data-by]')) { button.onclick = 
 if ($('grow')) { $('grow').onclick = grow; }
 let wide = 0;
 new ResizeObserver(() => { if (canvas.clientWidth !== wide) { wide = canvas.clientWidth; paint(); } }).observe(canvas.parentElement);
-/** The place in the address, if it is one of ours. */
-const wanted = () => places.find(place => place.file === location.hash.slice(1))?.file;
-addEventListener('hashchange', () => { if (wanted()) { go(wanted()); } });
-await go(wanted() ?? city.start);
+onNew(() => { if (named(places)) { go(named(places)); } });
+await go(named(places) ?? city.start, false);
 document.documentElement.dataset.ready = 'yes';

@@ -3,9 +3,16 @@
 /** Which of the colours a value gets: the number of limits it has reached. */
 export const step = (value, limits) => limits.filter(limit => value >= limit).length;
 
-export async function open(address) {
+async function get(address) {
 	const answer = await fetch(address);
 	if (!answer.ok) { throw new Error(`${address}: ${answer.status}`); }
+	return answer;
+}
+
+export const list = async address => (await get(address)).json();
+
+export async function open(address) {
+	const answer = await get(address);
 	const raw = await new Response(answer.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 	const long = new DataView(raw).getUint32(0, true);
 	const head = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, long)));

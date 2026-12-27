@@ -82,7 +82,7 @@ try {
 		await page.goto('about:blank');
 		await page.goto(`${home}${city}#<img src=x onerror=alert(1)>`);
 		await page.waitForFunction(() => document.documentElement.dataset.ready);
-		assert.equal(new URL(page.url()).hash.slice(1), await page.inputValue('#place'));
+		assert.equal(await page.inputValue('#place'), JSON.parse(await page.locator('#city').textContent()).start);
 		assert.deepEqual(faults, []);
 		console.log(`${name}: ${city} works, ${colours} colours`);
 		await page.close();
