@@ -1,0 +1,15 @@
+{
+	"name": "every-roof",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Posters of whole neighbourhoods, drawn in the browser from the open data of their city",
+	"license": "MIT",
+	"author": "imagera.ai Team <support@imagera.ai> (https://imagera.ai)",
+	"homepage": "https://alexadams6ix.github.io/every-roof/",
+	"repository": {"type": "git", "url": "git+https://github.com/alexadams6ix/every-roof.git"},
+	"type": "module",
+	"scripts": {
+		"start": "npx --yes serve .",
+		"test": "node --test test/data.test.js"
+	}
+}

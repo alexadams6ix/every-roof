@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Roof: free posters of Toronto’s 158 neighbourhoods</title>
+<meta name="description" content="Pick a Toronto neighbourhood and get a poster with all its buildings, streets, parks and water, drawn from the city’s open data. Free to download and print.">
+<link rel="canonical" href="https://alexadams6ix.github.io/every-roof/toronto">
+<meta property="og:title" content="Every Roof: posters of Toronto’s 158 neighbourhoods">
+<meta property="og:description" content="All the buildings of one neighbourhood on one poster, drawn from the city’s open data. Free to print.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexadams6ix.github.io/every-roof/toronto">
+<meta property="og:image" content="https://alexadams6ix.github.io/every-roof/share-toronto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a14">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="desk">
+	<header class="head">
+		<h1>Every roof in your neighbourhood</h1>
+		<p>Pick one of Toronto’s 158 neighbourhoods. The page draws all its buildings from the city’s open data, and the poster is yours to print.</p>
+	</header>
+	<div class="stage"><canvas id="poster" width="900" height="1200" role="img" aria-label="The poster"></canvas></div>
+	<div class="tools">
+		<div class="pick">
+			<div class="map"><svg id="map" aria-hidden="true"></svg><p id="hint" aria-hidden="true"></p></div>
+			<div class="row">
+				<div><label for="place">Neighbourhood</label><select id="place"></select></div>
+				<div><span class="name">&nbsp;</span><button id="any" type="button">Surprise me</button></div>
+			</div>
+		</div>
+		<div><span class="name" id="looksname">Colours</span><div id="looks" role="group" aria-labelledby="looksname"></div></div>
+		<div class="words">
+			<div><label for="title">Title</label><input id="title" maxlength="40" autocomplete="off" spellcheck="false"></div>
+			<div><label for="line">Small line</label><input id="line" maxlength="60" autocomplete="off" spellcheck="false"></div>
+			<div class="wide"><label for="size">Size</label><select id="size">
+				<option value="5400">18 × 24 inches, for print</option>
+				<option value="3543">30 × 40 cm, for print</option>
+				<option value="1500">1500 × 2000 pixels, for a screen</option>
+			</select></div>
+		</div>
+		<div class="save">
+			<button id="download" type="button" disabled>Download the poster</button>
+			<p id="said" role="status"></p>
+		</div>
+	</div>
+</div>
+<div class="about">
+	<section>
+		<h2>How tall is <span id="of">it</span>?</h2>
+		<p id="facts"></p>
+		<ul id="bars"></ul>
+		<p>Height in metres. Each bar has the colour that these buildings wear on the poster. Houses that stand wall to wall are often one building in the city’s file.</p>
+	</section>
+	<section>
+		<h2>What the poster shows</h2>
+		<p>Every building outline the city has on file, true to scale, with the streets, lanes, trails, railways, parks and water around it. The rest of Toronto stays faint.</p>
+		<p>The map is turned until most streets stand upright, so the small arrow in the corner points north. The title looks for the quietest part of the map by itself and moves when you change it.</p>
+	</section>
+	<section>
+		<h2>Where the data comes from</h2>
+		<p>City of Toronto Open Data, read on 27 December 2026:</p>
+		<ul>
+			<li><a href="https://open.toronto.ca/dataset/neighbourhoods/">Neighbourhoods</a>: the 158 outlines and names</li>
+			<li><a href="https://open.toronto.ca/dataset/3d-massing/">3D Massing</a> (2025): 428,184 buildings with their heights</li>
+			<li><a href="https://open.toronto.ca/dataset/toronto-centreline-tcl/">Toronto Centreline</a>: streets, lanes, trails, railways and creeks</li>
+			<li><a href="https://open.toronto.ca/dataset/green-spaces/">Green Spaces</a>: parks, golf courses and cemeteries</li>
+			<li><a href="https://open.toronto.ca/dataset/topographic-mapping-waterbodies-and-rivers/">Waterbodies and Rivers</a>: the lake, ponds and rivers</li>
+		</ul>
+		<p>Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a>. The city did not make or check these posters.</p>
+	</section>
+	<section>
+		<h2>What it can’t show</h2>
+		<p>Most heights come from a laser scan of 2015, newer ones from building plans. A house that was finished last month is missing, and one that was torn down may still stand here. Where the highest point in the file can’t be right, such as a mast on a low roof, we use the average height.</p>
+	</section>
+	<section>
+		<h2>How it is made</h2>
+		<p>One script cuts the city into 158 small files. Your browser draws the poster from one of them, so nothing you type leaves your device. There is no account and no tracking on this page.</p>
+		<p>The code is <a href="https://github.com/alexadams6ix/every-roof">open on GitHub</a> under the MIT licence, and you can cut your own city with it. We wrote it with an AI coding assistant, then checked the numbers against the city’s files.</p>
+	</section>
+	<section>
+		<h2>May I sell or share a poster?</h2>
+		<p>Yes. Hang it up, give it away, use it for your shop or your school project. Please leave the small line about the data on it, because the city’s licence asks for that.</p>
+		<p>Made by the team of <a href="https://imagera.ai">Imagera</a>, an AI studio for pictures and films, in Toronto.</p>
+	</section>
+</div>
+</main>
+<script type="application/json" id="city">{"name": "Toronto", "data": "data/toronto", "start": "kensington-chinatown", "look": "night", "credit": "Contains information licensed under the Open Government Licence – Toronto."}</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

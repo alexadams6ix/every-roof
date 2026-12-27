@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>wall</title><link rel="stylesheet" href="../style.css">
+<!-- A wall of posters. wall.html?city=toronto&many=40&wide=200 -->
+<style>body{background:#4b4752;display:flex;flex-wrap:wrap;gap:8px;padding:8px}canvas{display:block}</style>
+<script type="module">
+import {open} from '../src/file.js';
+import {LOOKS} from '../src/looks.js';
+import {draw} from '../src/poster.js';
+const ask = new URLSearchParams(location.search);
+const [city, many, wide] = [ask.get('city'), Number(ask.get('many') ?? 999), Number(ask.get('wide') ?? 114)];
+for (const width of ['ultra-condensed', 'extra-condensed', 'condensed', 'semi-condensed', 'normal', 'semi-expanded', 'expanded', 'extra-expanded']) { await document.fonts.load(`${width} 800 40px Anybody`); }
+const {places} = await (await fetch(`../data/${city}/places.json`)).json();
+const wanted = (ask.get('only') ?? '').split(',').filter(Boolean);
+const chosen = wanted.length ? wanted.map(file => places.find(place => place.file === file)) : places.slice(0, many);
+const looks = Object.values(LOOKS);
+const none = [];
+const sheets = await Promise.all(chosen.map(place => open(`../data/${city}/${place.file}.bin`)));
+sheets.forEach((sheet, i) => {
+	const canvas = document.createElement('canvas');
+	canvas.width = 2 * wide;
+	canvas.height = 2 * wide * 4 / 3;
+	canvas.style.width = `${wide}px`;
+	document.body.append(canvas);
+	if (!draw(canvas.getContext('2d'), sheet, {look: looks[i % looks.length], title: sheet.name, left: '', right: '', credit: ''})) { none.push(sheet.name); }
+});
+document.title = `done: ${sheets.length} posters, no place for the title on: ${none.join(', ') || 'none'}`;
+</script>
