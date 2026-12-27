@@ -55,12 +55,35 @@ button:hover{border-color:var(--small)}
 #bars li{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:150px;padding:0}
 #bars b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 #bars i{height:max(2px,calc(var(--part,0)*96px));background:var(--bar);border-radius:3px 3px 0 0;transition:height .4s cubic-bezier(.2,.7,.2,1)}
+.about .wide{grid-column:1/-1}
+.years{--odd:#ff9f43;margin:44px 0 0}
+[data-light=true] .years{--odd:#c2410c}
+.years div{position:relative;height:220px;margin-bottom:44px;border-bottom:1px solid var(--edge);font-size:12px;line-height:1}
+.years svg{display:block;width:100%;height:100%}
+.years .round{fill:var(--ink);background:var(--ink)}
+.years .odd{fill:var(--odd);background:var(--odd)}
+.years .rest{fill:var(--small);background:var(--small)}
+.years rect{y:0;width:1px;height:100px;fill:transparent}
+.years rect:hover{fill:color-mix(in oklab,var(--ink) 14%,transparent)}
+.years div span,.years b{position:absolute;color:var(--small);pointer-events:none}
+.years b{color:var(--ink);font-weight:600}
+.years .line{left:0;right:0;padding-bottom:5px;border-bottom:1px solid var(--edge)}
+.years .when,.years .over{transform:translateX(-50%)}
+.years .when{top:calc(100% + 9px)}
+.years .over{bottom:calc(100% + 6px)}
+.years .left{padding-bottom:6px;text-align:right;line-height:1.2}
+.years .flag{padding:0 0 42px 5px;border-left:1px solid var(--small)}
+.years figcaption{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--small);font-size:12px}
+.years em{background:var(--page);font-style:normal}
+.years small{font-size:inherit}
+.years i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px}
 @media (max-width:899px){
 .desk{grid-template:"head" "stage" "tools" / minmax(0,1fr);gap:24px;padding:16px 16px 40px;max-width:560px}
 .stage{position:static}
 .sheet{width:100%}
 .about{grid-template-columns:minmax(0,1fr);gap:36px;padding:24px 16px 72px;max-width:560px}
 h1{font-size:30px}
+.years small{display:none}
 .save{position:sticky;bottom:0;background:var(--page);padding:10px 0 12px;z-index:1}
 #said:empty{display:none}
 }

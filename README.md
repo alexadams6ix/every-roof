@@ -49,7 +49,7 @@ A poster file is gzip over a length (uint32), a JSON head and a row of int16 num
 
 ## What to know about the New York data
 
-- For buildings from before 2002 the city calls its years right "within a decade, at best". Three out of four end in 0 or 5, and 1899, 1901 and 1931 are far too common.
+- For buildings from before 2002 the city calls its years right "within a decade, at best". Three out of four end in 0 or 5, and 1899, 1901 and 1931 are far too common. `prep/years.py` draws the chart of this on the New York page.
 - 9,414 buildings have no year. The page shows them in a quiet colour and lets them arrive last.
 - About one in five outlines is a garage.
 - "Watch it grow" can't show what was torn down. It starts with the streets of today.
