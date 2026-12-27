@@ -128,6 +128,8 @@ async function go(file) {
 		key.disabled = false;
 		show();
 		arrive();
+		// The address leads back to this neighbourhood.
+		if (file !== city.start || location.hash) { history.replaceState(null, '', `#${file}`); }
 	} catch {
 		if (turn === asked) { said.textContent = `${place.name} did not load. Please try again.`; }
 	}
@@ -224,5 +226,8 @@ for (const button of document.querySelectorAll('[data-by]')) { button.onclick = 
 if ($('grow')) { $('grow').onclick = grow; }
 let wide = 0;
 new ResizeObserver(() => { if (canvas.clientWidth !== wide) { wide = canvas.clientWidth; paint(); } }).observe(canvas.parentElement);
-await go(city.start);
+/** The place in the address, if it is one of ours. */
+const wanted = () => places.find(place => place.file === location.hash.slice(1))?.file;
+addEventListener('hashchange', () => { if (wanted()) { go(wanted()); } });
+await go(wanted() ?? city.start);
 document.documentElement.dataset.ready = 'yes';

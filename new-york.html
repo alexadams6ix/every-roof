@@ -83,6 +83,11 @@
 		<p>We changed the data: outlines are a little simpler, tiny sheds under 100 square feet are gone, and feet became the units of the poster. The city did not make or check these posters.</p>
 	</section>
 	<section>
+		<h2>How old is New York?</h2>
+		<p>Going by the city’s records, 43% of the buildings with a known year went up between 1920 and 1939. Brooklyn Heights has the oldest: 69% of its buildings are from before 1900. The West Village and the middle of the Upper West Side follow with 60%. Spring Creek-Starrett City is the youngest, with 85% built since 1990.</p>
+		<p>Don’t trust a single year too much. For buildings from before 2002 the city calls its years right to within a decade at best. Three out of four of them end in 0 or 5, and 1899, 1901 and 1931 turn up far more often than the years around them.</p>
+	</section>
+	<section>
 		<h2>What it can’t show</h2>
 		<p>The 197 areas are the ones the city uses to count its residents. Their names join places that people on the street would keep apart, so you can change the title. Parks, cemeteries and airports that are areas of their own are not in the list.</p>
 		<p>The file is updated every week, but this page is a copy from the day above. About 9,400 buildings have no year. They wear a quiet color in the view by year and arrive last when the neighborhood grows.</p>
@@ -99,7 +104,7 @@
 	</section>
 </div>
 </main>
-<script type="application/json" id="city">{"name": "New York", "data": "data/new-york", "start": "greenwich-village", "look": "night", "miles": true, "credit": "Source: NYC Open Data, December 2026.", "scales": {"high": {"ask": "How tall", "labels": ["under 25", "25 to 45", "45 to 80", "80 to 165", "165 to 330", "over 330"], "unit": "ft", "note": "Height of the roof in feet. Each bar has the color that these buildings wear on the poster."}, "built": {"ask": "How old", "labels": ["before 1900", "1900 to 1919", "1920 to 1939", "1940 to 1959", "1960 to 1989", "since 1990"], "unit": "", "note": "Year of construction. The city says that years before 2002 are right to within a decade at best, and many of them end in 0 or 5."}}}</script>
+<script type="application/json" id="city">{"name": "New York", "data": "data/new-york", "start": "greenwich-village", "look": "night", "miles": true, "credit": "Source: NYC Open Data, December 2026.", "scales": {"high": {"ask": "How tall", "labels": ["under 25", "25 to 45", "45 to 80", "80 to 165", "165 to 330", "over 330"], "unit": "ft", "note": "Height of the roof in feet. Each bar has the color that these buildings wear on the poster."}, "built": {"ask": "How old", "labels": ["before 1900", "1900 to 1919", "1920 to 1939", "1940 to 1959", "1960 to 1989", "since 1990"], "unit": "", "note": "Year of construction in the city’s file. Older years are often rough."}}}</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

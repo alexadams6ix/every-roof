@@ -152,10 +152,30 @@ def outline(shape, turn, box_, loose):
     return ''.join(out)
 
 
+def same(houses, tall=25, gap=0.25, inside=0.8):
+    """Which outlines belong to one building: a part that lies inside another one, and tall parts that touch."""
+    shapes, high = houses.geometry.values, houses.high.values
+    a, b = houses.sindex.query(shapely.buffer(shapes, 2 * gap), predicate='intersects')
+    a, b = a[a < b], b[a < b]
+    size = shapely.area(shapes)
+    part = shapely.area(shapely.intersection(shapes[a], shapes[b])) > inside * np.minimum(size[a], size[b])
+    join = part | ((high[a] >= tall) & (high[b] >= tall))
+    first = list(range(len(shapes)))
+
+    def root(i):
+        while first[i] != i:
+            first[i] = i = first[first[i]]
+        return i
+    for i, j in zip(a[join], b[join]):
+        first[root(j)] = root(i)
+    return [root(i) for i in range(len(shapes))]
+
+
 def city(out, areas, ways, grid, green, water, houses, limits, only=(), sand=None):
     """Cuts a whole city. All tables are GeoDataFrames in the same metres.
 
-    areas: name, and title when the poster should say something else. ways: kind. houses: high in metres, and built, a year or 0.
+    areas: name, and title when the poster should say something else. ways: kind.
+    houses: high in metres; built, a year or 0; building, when the city draws one building as several outlines. Those count once.
     grid: the kinds of ways that can stand upright. limits: the heights and the years where a building gets the next colour."""
     start = time.time()
     out.mkdir(parents=True, exist_ok=True)
@@ -186,13 +206,14 @@ def city(out, areas, ways, grid, green, water, houses, limits, only=(), sand=Non
         b = near(houses, area)
         b = b[b.geometry.centroid.within(area)]
         high = (b.high * 10).round().clip(0, 32000).astype(int)
+        each = b.groupby('building')[['high', 'built'] if aged else ['high']].max() if 'building' in b else b
         s.houses('house', b.geometry.values, high.values, *([b.built.values] if aged else []))
         steps = lambda values, marks: np.histogram(values, [-1e9, *[m - 1e-6 for m in marks], 1e9])[0].tolist()
         facts = {'name': one['name'], **({'title': one.title} if one.get('title', one['name']) != one['name'] else {}),
-                 'at': [round(middle[i].y, 4), round(middle[i].x, 4)], 'houses': int(len(b)), 'km2': round(area.area / 1e6, 2),
-                 'high': steps(high / 10, limits['high'])}
+                 'at': [round(middle[i].y, 4), round(middle[i].x, 4)], 'houses': len(each), 'km2': round(area.area / 1e6, 2),
+                 'high': steps(each.high.round(1), limits['high'])}
         if aged:
-            facts['built'] = steps(b.built[b.built > 0], limits['built'])
+            facts['built'] = steps(each.built[each.built > 0], limits['built'])
         _, packed = s.save(out / f"{slug(one['name'])}.bin", {**facts, 'limits': limits})
         sizes.append(packed)
         places.append({'file': slug(one['name']), **facts, 'line': outline(area, city_turn, whole, 25)})

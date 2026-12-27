@@ -44,6 +44,7 @@ try {
 			assert.equal(await page.locator('#year').textContent(), '');
 			assert.match(await page.locator('#ask').textContent(), /^How old is /);
 		}
+		assert.equal(new URL(page.url()).hash, `#${places[5].file}`);
 		await page.locator('[data-look=brick]').click();
 		await page.fill('#title', 'Home');
 
@@ -72,6 +73,16 @@ try {
 		await page.setViewportSize({width: 390, height: 844});
 		assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
 		await page.screenshot({path: `page-${name}-${city}-phone.png`});
+		assert.deepEqual(faults, []);
+		// An address can name a place. Anything else opens the first one.
+		await page.goto('about:blank');
+		await page.goto(`${home}${city}#${places[7].file}`);
+		await page.waitForFunction(() => document.documentElement.dataset.ready);
+		assert.equal(await page.inputValue('#place'), places[7].file);
+		await page.goto('about:blank');
+		await page.goto(`${home}${city}#<img src=x onerror=alert(1)>`);
+		await page.waitForFunction(() => document.documentElement.dataset.ready);
+		assert.equal(new URL(page.url()).hash.slice(1), await page.inputValue('#place'));
 		assert.deepEqual(faults, []);
 		console.log(`${name}: ${city} works, ${colours} colours`);
 		await page.close();

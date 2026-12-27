@@ -8,7 +8,7 @@ Posters of whole neighbourhoods, drawn in the browser from the open data of thei
 
 New York's file knows when most of its buildings went up. Press "Watch it grow" and the houses come back in that order.
 
-**[Toronto: 158 neighbourhoods, 428,182 buildings by height](https://alexadams6ix.github.io/every-roof/toronto)**
+**[Toronto: 158 neighbourhoods, 409,262 buildings by height](https://alexadams6ix.github.io/every-roof/toronto)**
 
 ![A wall of posters of Toronto neighbourhoods in six colour sets](wall-toronto.webp)
 
@@ -44,12 +44,12 @@ A poster file is gzip over a length (uint32), a JSON head and a row of int16 num
 
 - Most heights come from a laser scan of 2015. Newer ones come from building plans.
 - The highest point of a building is missing in 18,481 rows, and a mast can make it far too high. The script uses it only when it fits the average height.
-- Houses that stand wall to wall are often one outline.
+- The file has 428,184 outlines, and a tower on a wide base is two or more of them. The script counts parts that lie inside each other once, and also parts that touch and reach 25 metres. That leaves 409,262 buildings. Houses that stand wall to wall are often one outline.
 - The names and borders are the city's 158 official neighbourhoods.
 
 ## What to know about the New York data
 
-- For buildings from before 2002 the city calls its years right "within a decade, at best". Many of them end in 0 or 5.
+- For buildings from before 2002 the city calls its years right "within a decade, at best". Three out of four end in 0 or 5, and 1899, 1901 and 1931 are far too common.
 - 9,414 buildings have no year. The page shows them in a quiet colour and lets them arrive last.
 - About one in five outlines is a garage.
 - "Watch it grow" can't show what was torn down. It starts with the streets of today.
