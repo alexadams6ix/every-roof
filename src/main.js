@@ -60,7 +60,6 @@ function grow() {
 	const brush = canvas.getContext('2d');
 	draw(brush, sheet, {...words(), labels: [], right: '', empty: true});
 	const {built} = sheet.limits;
-	// Houses of an unknown year come last.
 	const years = [...sheet.bundle(house => house.built || Infinity)];
 	const last = new Date().getFullYear();
 	const first = Math.max(1840, Math.min(last, years[0]?.[0] ?? last));
@@ -72,7 +71,9 @@ function grow() {
 		const year = calm.matches ? Math.floor(exact / 10) * 10 : Math.floor(exact);
 		brush.save();
 		scale(brush);
-		while (years.length && (years[0][0] <= year || part === 1)) {
+		// Houses of an unknown year (Infinity) come with the last step.
+		const until = part < 1 ? year : Infinity;
+		while (years.length && years[0][0] <= until) {
 			const [when, path] = years.shift();
 			fillHouses(brush, path, look, 'built', when < Infinity ? step(when, built) : -1);
 		}
@@ -156,10 +157,16 @@ function sheetOf(width) {
 	return brush.getImageData(big.width - 1, big.height - 1, 1, 1).data[3] ? big : null;
 }
 
+/** Gives the memory of a big canvas back. */
+const drop = big => { big.width = 0; };
+
 async function save() {
-	key.disabled = true;
 	const label = key.textContent;
-	key.textContent = 'Drawing …';
+	const busy = on => {
+		key.disabled = on;
+		key.textContent = on ? 'Drawing …' : label;
+	};
+	busy(true);
 	await new Promise(done => setTimeout(done, 30));
 	try {
 		const wanted = Number(size.value);
@@ -172,13 +179,12 @@ async function save() {
 		link.download = `${now.place.file}-${now.look}-${width}.png`;
 		link.click();
 		setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-		big.width = 0;
+		drop(big);
 		said.textContent = width < wanted ? 'This device can’t draw the bigger size, so you got the next smaller one.' : 'Your poster is in your downloads.';
 	} catch {
 		said.textContent = 'That did not work. Please try a smaller size.';
 	}
-	key.textContent = label;
-	key.disabled = false;
+	busy(false);
 }
 
 function build(high) {

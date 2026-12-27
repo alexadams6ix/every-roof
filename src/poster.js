@@ -78,7 +78,6 @@ function legend(canvas, x, y, colours, labels, ink) {
  * @param {boolean} [how.empty] leaves the houses out
  */
 export function draw(canvas, sheet, {look, title, left, right, credit, by = 'high', labels = [], empty = false, room = title.trim() ? place(sheet, title) : null}) {
-	const {width, height} = canvas.canvas;
 	const {shapes, metre} = sheet;
 	const paint = (name, colour) => { if (shapes[name]) { canvas.fillStyle = colour; canvas.fill(shapes[name]); } };
 	const ways = strong => {

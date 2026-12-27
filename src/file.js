@@ -3,7 +3,11 @@
 /** Which of the colours a value gets: the number of limits it has reached. */
 export const step = (value, limits) => limits.filter(limit => value >= limit).length;
 
+/** Nothing else is ever loaded: a file in the folder of a city, or a map on Imagera's CDN. */
+const OURS = /^(?:(?:(?:\.\.\/)?data|\/labs\/every-roof\/[0-9a-f]{8})\/[a-z0-9-]+\/[a-z0-9-]+\.(?:bin|json)|https:\/\/cdn\.imagera\.ai\/samples\/labs\/every-roof\/[0-9a-f]{12}\.bin)$/;
+
 async function get(address) {
+	if (!OURS.test(address)) { throw new Error(`${address} is not one of our files`); }
 	const answer = await fetch(address);
 	if (!answer.ok) { throw new Error(`${address}: ${answer.status}`); }
 	return answer;
