@@ -2,13 +2,13 @@
 
 Posters of whole neighbourhoods, drawn in the browser from the open data of their city. You pick a place, change the colours or the title, and download a file that is big enough for an 18 × 24 inch print.
 
-**[New York: 197 neighbourhoods, 1,079,430 buildings by height or by year](https://alexadams6ix.github.io/every-roof/new-york)**
+**[New York: 197 neighbourhoods, 1,079,430 buildings by height or by year](https://imagera.ai/labs/every-roof/new-york)**
 
 ![A wall of posters of New York City neighbourhoods in six colour sets](wall-new-york.webp)
 
 New York's file knows when most of its buildings went up. Press "Watch it grow" and the houses come back in that order.
 
-**[Toronto: 158 neighbourhoods, 409,262 buildings by height](https://alexadams6ix.github.io/every-roof/toronto)**
+**[Toronto: 158 neighbourhoods, 409,262 buildings by height](https://imagera.ai/labs/every-roof/toronto)**
 
 ![A wall of posters of Toronto neighbourhoods in six colour sets](wall-toronto.webp)
 
